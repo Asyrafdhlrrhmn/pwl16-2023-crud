@@ -4,13 +4,13 @@
             {{ __('Daftar Buku') }}
         </h2>
     </x-slot>
-    
+
     <div class="py-12">
         <div class="max-w-7xl mx-auto sm:px-6 lg:px-8">
             <div class="mb-6">
                 <x-primary-button tag="a" href="{{ route('books.create') }}">Tambah Data Buku</x-primary-button>
             </div>
-            
+
             <x-table>
                 <x-slot name="header">
                     <tr>
@@ -23,10 +23,11 @@
                         <th>Cover</th>
                         <th>Kuantitas</th>
                         <th>Kode Rak</th>
+                        <th>Aksi</th>
                     </tr>
                 </x-slot>
 
-                @php $num=1; @endphp
+                @php $num = 1; @endphp
                 @foreach($books as $book)
                     <tr>
                         <td>{{ $num++ }}</td>
@@ -37,13 +38,21 @@
                         <td>{{ $book->city }}</td>
                         <td>
                             @if($book->cover)
-                                <img src="{{ asset('storage/cover_buku/'.$book->cover) }}" width="100px" alt="Cover"/>
+                                <img src="{{ asset('storage/cover_buku/' . $book->cover) }}" width="100px" alt="Cover" />
                             @else
                                 <span class="text-gray-400">No image</span>
                             @endif
                         </td>
                         <td>{{ $book->quantity }}</td>
                         <td>{{ $book->bookshelf->code }}-{{ $book->bookshelf->name }}</td>
+                        <td><x-primary-button tag="a" href="{{ route('books.edit', $book->id) }}">Edit</x-primary-button>
+                            <form action="{{ route('books.destroy', $book->id) }}" method="post" class="inline-block"
+                                onsubmit="return confirm('apakah anda yakin?');">
+                                @csrf
+                                @method('DELETE')
+                                <x-danger-button type="submit">Hapus</x-danger-button>
+                            </form>
+                        </td>
                     </tr>
                 @endforeach
             </x-table>
